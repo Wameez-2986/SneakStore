@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SHOP COLLECTION — SNEAKSTORE</title>
+  <meta name="description" content="Explore SNEAKSTORE performance footwear, street style, utility technology, and lifestyle silhouettes." />
+  
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&family=Playfair+Display:ital,wght@0,600;0,700;0,800;1,600&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+  
+  <!-- Stylesheets -->
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="css/products.css" />
+</head>
+<body>
+
+  <!-- Sticky Global Navigation Header -->
+  <header id="main-header" class="site-header">
+    <div class="container header-container">
+      <a href="index.html" class="brand-logo" aria-label="SNEAKSTORE Homepage">
+        <span class="logo-icon"></span>
+        <span>SNEAKSTORE</span>
+      </a>
+
+      <nav class="nav-links" aria-label="Main Navigation">
+        <a href="index.html" class="nav-link">HOME</a>
+        <a href="products.html" class="nav-link active">SHOP</a>
+        <a href="about.html" class="nav-link">ABOUT</a>
+        <a href="cart.html" class="nav-link">BAG <span class="cart-count-badge" style="display:none;">0</span></a>
+      </nav>
+
+      <div class="header-actions">
+        <a href="cart.html" class="cart-icon-btn" aria-label="Shopping Bag">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"></path>
+            <line x1="3" y1="6" x2="21" y2="6"></line>
+            <path d="M16 10a4 4 0 0 1-8 0"></path>
+          </svg>
+          <span class="cart-count-badge" style="display:none;">0</span>
+        </a>
+
+        <button id="mobile-toggle-btn" class="mobile-menu-toggle" aria-label="Toggle Mobile Menu">
+          <span></span>
+          <span></span>
+          <span></span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Navigation Drawer -->
+    <div id="mobile-drawer" class="mobile-nav-drawer" aria-label="Mobile Navigation">
+      <a href="index.html" class="mobile-nav-link">HOME</a>
+      <a href="products.html" class="mobile-nav-link active">SHOP</a>
+      <a href="about.html" class="mobile-nav-link">ABOUT</a>
+      <a href="cart.html" class="mobile-nav-link">BAG</a>
+    </div>
+  </header>
+
+  <!-- Main Page Content -->
+  <main class="page-wrapper container products-container">
+
+    <!-- Page Title & Header -->
+    <div class="catalog-page-header">
+      <span class="tagline-accent">COMPLETE FOOTWEAR CATALOG</span>
+      <h1 class="heading-xl text-gradient">SHOP SNEAKSTORE</h1>
+    </div>
+
+    <!-- Catalog Main Layout -->
+    <div class="catalog-layout">
+
+      <!-- Filter Sidebar Column -->
+      <aside class="filter-sidebar">
+        <div class="filter-header">
+          <h2 class="heading-md">CATEGORIES</h2>
+          <button id="reset-filters-btn" class="filter-reset-btn">RESET ALL</button>
+        </div>
+
+        <!-- Categories Options: ALL, PERFORMANCE, STREET, UTILITY, LIFESTYLE -->
+        <div class="filter-group">
+          <div class="filter-options">
+            <label class="filter-checkbox-label">
+              <div style="display: flex; align-items: center; gap: 0.6rem;">
+                <input type="radio" name="category-filter" class="category-radio" value="ALL" checked />
+                <span>ALL PRODUCTS</span>
+              </div>
+            </label>
+
+            <label class="filter-checkbox-label">
+              <div style="display: flex; align-items: center; gap: 0.6rem;">
+                <input type="radio" name="category-filter" class="category-radio" value="PERFORMANCE" />
+                <span>PERFORMANCE</span>
+              </div>
+            </label>
+
+            <label class="filter-checkbox-label">
+              <div style="display: flex; align-items: center; gap: 0.6rem;">
+                <input type="radio" name="category-filter" class="category-radio" value="STREET" />
+                <span>STREET</span>
+              </div>
+            </label>
+
+            <label class="filter-checkbox-label">
+              <div style="display: flex; align-items: center; gap: 0.6rem;">
+                <input type="radio" name="category-filter" class="category-radio" value="UTILITY" />
+                <span>UTILITY</span>
+              </div>
+            </label>
+
+            <label class="filter-checkbox-label">
+              <div style="display: flex; align-items: center; gap: 0.6rem;">
+                <input type="radio" name="category-filter" class="category-radio" value="LIFESTYLE" />
+                <span>LIFESTYLE</span>
+              </div>
+            </label>
+          </div>
+        </div>
+
+        <!-- Price Range Filter -->
+        <div class="filter-group">
+          <h3 class="filter-group-title">MAX PRICE (<span id="price-max-display" class="mono" style="color: var(--accent-blue);">₹12,000</span>)</h3>
+          <div class="price-range-inputs">
+            <input type="range" id="price-max-range" min="5000" max="12000" step="500" value="12000" aria-label="Filter maximum price" style="width: 100%; accent-color: var(--accent-blue);" />
+          </div>
+        </div>
+      </aside>
+
+      <!-- Main Catalog Column -->
+      <section class="catalog-main">
+
+        <!-- Toolbar: Search Input & Sort Dropdown -->
+        <div class="catalog-toolbar">
+          <div class="search-box">
+            <span class="search-icon" aria-hidden="true">🔍</span>
+            <input type="text" id="catalog-search-input" class="search-input" placeholder="Search by name, spec, or keyword..." aria-label="Search catalog" />
+          </div>
+
+          <div style="display: flex; align-items: center; gap: 1rem;">
+            <!-- Product Count -->
+            <span id="results-count-text" class="mono" style="font-size: 0.85rem; color: var(--text-muted);">6 MODELS AVAILABLE</span>
+
+            <div class="sort-container">
+              <select id="catalog-sort-select" class="sort-select" aria-label="Sort product catalog">
+                <option value="default">SORT BY: DEFAULT</option>
+                <option value="price-low">PRICE: LOW TO HIGH</option>
+                <option value="price-high">PRICE: HIGH TO LOW</option>
+                <option value="newest">NEWEST DROPS FIRST</option>
+              </select>
+            </div>
+          </div>
+        </div>
+
+        <!-- Loading State Placeholder -->
+        <div id="catalog-loading-state" style="display: none; text-align: center; padding: 4rem 2rem;">
+          <div class="spinner-glow"></div>
+          <p class="mono" style="color: var(--accent-blue); margin-top: 1rem;">LOADING CATALOG SILHOUETTES...</p>
+        </div>
+
+        <!-- Product Cards Grid Container -->
+        <div id="catalog-products-grid" class="products-grid">
+          <!-- Dynamically populated by products.js -->
+        </div>
+
+        <!-- Empty Search / Filter State -->
+        <div id="empty-catalog-state" class="empty-catalog-state" style="display: none;">
+          <div class="empty-state-icon" aria-hidden="true">⚡</div>
+          <h2 class="heading-lg" style="margin-bottom: 0.5rem;">NO MATCHING SILHOUETTES</h2>
+          <p class="text-secondary" style="max-width: 400px; margin: 0 auto 1.5rem;">
+            We couldn't find any products matching your current search filters.
+          </p>
+          <button id="empty-reset-btn" class="btn btn-outline">
+            RESET ALL FILTERS
+          </button>
+        </div>
+
+      </section>
+
+    </div>
+
+  </main>
+
+  <!-- Global Navigation Footer -->
+  <footer id="main-footer" class="site-footer">
+    <div class="footer-container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a href="index.html" class="brand-logo" aria-label="SNEAKSTORE Homepage">
+            <span class="logo-icon"></span>
+            <span>SNEAKSTORE</span>
+          </a>
+          <p class="brand-tagline">BUILT FOR THE NEXT STEP.</p>
+          <p class="brand-desc">
+            Precision aerodynamic modeling and zero-gravity dampening.
+          </p>
+        </div>
+
+        <div>
+          <h3 class="footer-heading">NAVIGATION</h3>
+          <div class="footer-links">
+            <a href="index.html">Home</a>
+            <a href="products.html">Shop</a>
+            <a href="about.html">About</a>
+            <a href="cart.html">Bag</a>
+          </div>
+        </div>
+
+        <div>
+          <h3 class="footer-heading">COLLECTIONS</h3>
+          <div class="footer-links">
+            <a href="products.html?category=PERFORMANCE">Performance</a>
+            <a href="products.html?category=STREET">Street</a>
+            <a href="products.html?category=UTILITY">Utility</a>
+            <a href="products.html?category=LIFESTYLE">Lifestyle</a>
+          </div>
+        </div>
+
+        <div>
+          <h3 class="footer-heading">CLIENT SERVICE</h3>
+          <div class="footer-links">
+            <a href="cart.html">Shopping Bag</a>
+            <a href="checkout.html">Checkout</a>
+            <span class="footer-non-link">Help</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <div class="footer-bottom-left">
+          <span>© 2026 SNEAKSTORE. All rights reserved.</span>
+          <span class="footer-academic">Academic Project.</span>
+        </div>
+        <div class="footer-bottom-right">
+          <span>Built for the next step.</span>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Scripts -->
+  <script src="js/data.js"></script>
+  <script src="js/cart.js"></script>
+  <script src="js/components.js"></script>
+  <script src="js/interactions.js"></script>
+  <script src="js/products.js"></script>
+</body>
+</html>

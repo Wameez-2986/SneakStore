@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PRODUCT DETAIL — SNEAKSTORE</title>
+  <meta name="description" content="View product technical specifications, 3D interactive viewer, sizing, and add to bag." />
+  
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&family=Playfair+Display:ital,wght@0,600;0,700;0,800;1,600&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+  
+  <!-- Stylesheets -->
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="css/product.css" />
+
+  <!-- Three.js CDN -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+</head>
+<body>
+
+  <!-- Sticky Global Navigation Header -->
+  <header id="main-header" class="site-header">
+    <div class="container header-container">
+      <a href="index.html" class="brand-logo" aria-label="SNEAKSTORE Homepage">
+        <span class="logo-icon"></span>
+        <span>SNEAKSTORE</span>
+      </a>
+
+      <nav class="nav-links" aria-label="Main Navigation">
+        <a href="index.html" class="nav-link">HOME</a>
+        <a href="products.html" class="nav-link active">SHOP</a>
+        <a href="about.html" class="nav-link">ABOUT</a>
+        <a href="cart.html" class="nav-link">BAG <span class="cart-count-badge" style="display:none;">0</span></a>
+      </nav>
+
+      <div class="header-actions">
+        <a href="cart.html" class="cart-icon-btn" aria-label="Shopping Bag">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"></path>
+            <line x1="3" y1="6" x2="21" y2="6"></line>
+            <path d="M16 10a4 4 0 0 1-8 0"></path>
+          </svg>
+          <span class="cart-count-badge" style="display:none;">0</span>
+        </a>
+
+        <button id="mobile-toggle-btn" class="mobile-menu-toggle" aria-label="Toggle Mobile Menu">
+          <span></span>
+          <span></span>
+          <span></span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Navigation Drawer -->
+    <div id="mobile-drawer" class="mobile-nav-drawer" aria-label="Mobile Navigation">
+      <a href="index.html" class="mobile-nav-link">HOME</a>
+      <a href="products.html" class="mobile-nav-link active">SHOP</a>
+      <a href="about.html" class="mobile-nav-link">ABOUT</a>
+      <a href="cart.html" class="mobile-nav-link">BAG</a>
+    </div>
+  </header>
+
+  <!-- Main Page Content -->
+  <main class="page-wrapper container">
+
+    <!-- Breadcrumb Navigation -->
+    <nav aria-label="Breadcrumb" style="font-family: var(--font-mono); font-size: 0.8rem; color: var(--text-muted); margin-bottom: 2rem;">
+      <a href="index.html" style="color: var(--text-secondary);">HOME</a> / 
+      <a href="products.html" style="color: var(--text-secondary);">SHOP</a> / 
+      <span id="breadcrumb-product-name" style="color: var(--accent-blue);">SILHOUETTE</span>
+    </nav>
+
+    <!-- Product Detail Layout: 3D Stage Left + Specs Right -->
+    <div class="product-detail-layout">
+
+      <!-- Precision Product Visual Stage Area -->
+      <section class="product-stage-container" id="3d-stage-container" aria-label="Product Visualizer">
+        <div class="stage-overlay-badge">
+          <span style="width: 8px; height: 8px; background: var(--accent); border-radius: 50%; display: inline-block;"></span>
+          <span id="stage-badge-text">PRECISION VISUAL</span>
+        </div>
+
+        <div id="stage-controls-hint" class="stage-controls-hint" style="display: none;">
+          [ DRAG TO ROTATE 360° ]
+        </div>
+
+        <div class="product-visual-stage">
+          <img id="product-main-visual" class="product-main-visual-img" src="" alt="Product Visual" />
+          <canvas id="sneaker-3d-canvas" class="canvas-3d-stage" style="display: none;"></canvas>
+        </div>
+
+        <div class="gallery-thumbnails">
+          <!-- Dynamically populated by product.js -->
+        </div>
+      </section>
+
+      <!-- Product Information Column -->
+      <section class="product-info-col" aria-label="Product Details and Buying Options">
+        <header class="product-meta-header">
+          <!-- Product Code -->
+          <div id="product-sku-tag" class="product-sku-tag">CODE // SNK-001</div>
+          
+          <!-- Product Name -->
+          <h1 id="product-main-title" class="product-main-title">SNEAK NEBULA-X 01</h1>
+          
+          <!-- Price & Stock Status -->
+          <div class="product-price-box">
+            <span id="product-main-price" class="product-main-price">$340</span>
+            <span id="product-stock-tag" class="stock-status-tag">✓ IN STOCK</span>
+          </div>
+
+          <!-- Color -->
+          <div style="margin-top: 0.75rem; font-family: var(--font-mono); font-size: 0.85rem; color: var(--text-secondary);">
+            COLORWAY: <span id="product-colorway-text" style="color: var(--text-primary);">Void Cyan / Carbon Black</span>
+          </div>
+        </header>
+
+        <!-- Product Description -->
+        <p id="product-description" class="product-description-text">
+          Technical footwear engineered for movement, performance and everyday life. Incorporates nitrogen-injected kinetic dampening soles and hydrophobic upper cyberweave.
+        </p>
+
+        <!-- Size Selection Area (Required before Add to Cart) -->
+        <fieldset class="size-selector-container" style="border: none; padding: 0; margin: 0;">
+          <legend class="size-selector-header" style="width: 100%;">
+            <span class="form-label">SELECT US SIZE *</span>
+            <span class="size-chart-link">FIT: TRUE TO SIZE</span>
+          </legend>
+
+          <div id="product-size-grid" class="size-grid">
+            <!-- Dynamically populated by product.js -->
+          </div>
+          <span id="size-error-msg" class="form-error-text" style="display:none; color: var(--status-error); margin-top: 0.35rem; font-family: var(--font-mono); font-size: 0.8rem;">
+            Please select a US size before adding to bag.
+          </span>
+        </fieldset>
+
+        <!-- Quantity Controls & Add to Cart Trigger -->
+        <div class="action-controls-group">
+          <div class="quantity-stepper">
+            <button id="stepper-minus-btn" class="stepper-btn" aria-label="Decrease quantity">-</button>
+            <span id="stepper-qty-val" class="stepper-value">1</span>
+            <button id="stepper-plus-btn" class="stepper-btn" aria-label="Increase quantity">+</button>
+          </div>
+
+          <button id="add-to-cart-btn" class="btn btn-primary btn-full" style="height: 52px;">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"></path><line x1="3" y1="6" x2="21" y2="6"></line><path d="M16 10a4 4 0 0 1-8 0"></path></svg>
+            <span>ADD TO BAG</span>
+          </button>
+        </div>
+
+        <!-- Specifications Sheet -->
+        <div>
+          <h2 class="form-label" style="margin-bottom: 0.5rem;">SPECIFICATIONS</h2>
+          <table class="tech-spec-table">
+            <tbody id="product-spec-table-body">
+              <!-- Dynamically populated -->
+            </tbody>
+          </table>
+        </div>
+
+        <!-- Technology Information -->
+        <div style="background: var(--carbon); border: 1px solid var(--border); border-radius: var(--radius-md); padding: 1.25rem;">
+          <h3 class="heading-md" style="font-size: 1rem; margin-bottom: 0.5rem; color: var(--accent);">LAB TECHNOLOGY INTEGRATION</h3>
+          <p class="text-secondary" style="font-size: 0.85rem; line-height: 1.6;">
+            Features supercritical nitrogen midsole injection, GlideStrut carbon fiber spring plate, and poly-knit cyberweave upper for extreme agility and impact dampening.
+          </p>
+        </div>
+
+      </section>
+
+    </div>
+
+    <!-- Related Products -->
+    <section class="related-products-section">
+      <div class="section-header" style="text-align: left; margin-bottom: 2.5rem;">
+        <span class="tagline-accent">RECOMMENDED SILHOUETTES</span>
+        <h2 class="heading-lg">RELATED PRODUCTS</h2>
+      </div>
+
+      <div id="related-products-grid" class="products-grid">
+        <!-- Dynamically populated -->
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Global Navigation Footer -->
+  <footer id="main-footer" class="site-footer">
+    <div class="footer-container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a href="index.html" class="brand-logo" aria-label="SNEAKSTORE Homepage">
+            <span class="logo-icon"></span>
+            <span>SNEAKSTORE</span>
+          </a>
+          <p class="brand-tagline">BUILT FOR THE NEXT STEP.</p>
+          <p class="brand-desc">
+            Precision aerodynamic modeling and zero-gravity dampening.
+          </p>
+        </div>
+
+        <div>
+          <h3 class="footer-heading">NAVIGATION</h3>
+          <div class="footer-links">
+            <a href="index.html">Home</a>
+            <a href="products.html">Shop</a>
+            <a href="about.html">About</a>
+            <a href="cart.html">Bag</a>
+          </div>
+        </div>
+
+        <div>
+          <h3 class="footer-heading">COLLECTIONS</h3>
+          <div class="footer-links">
+            <a href="products.html?category=PERFORMANCE">Performance</a>
+            <a href="products.html?category=STREET">Street</a>
+            <a href="products.html?category=UTILITY">Utility</a>
+            <a href="products.html?category=LIFESTYLE">Lifestyle</a>
+          </div>
+        </div>
+
+        <div>
+          <h3 class="footer-heading">CLIENT SERVICE</h3>
+          <div class="footer-links">
+            <a href="cart.html">Shopping Bag</a>
+            <a href="checkout.html">Checkout</a>
+            <span class="footer-non-link">Help</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <div class="footer-bottom-left">
+          <span>© 2026 SNEAKSTORE. All rights reserved.</span>
+          <span class="footer-academic">Academic Project.</span>
+        </div>
+        <div class="footer-bottom-right">
+          <span>Built for the next step.</span>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- 3D Engine & Scripts -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/loaders/GLTFLoader.js"></script>
+  <script src="js/data.js"></script>
+  <script src="js/cart.js"></script>
+  <script src="js/components.js"></script>
+  <script src="js/interactions.js"></script>
+  <script src="js/viewer3d.js"></script>
+  <script src="js/product.js"></script>
+</body>
+</html>

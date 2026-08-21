@@ -1,0 +1,390 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CHECKOUT & PAYMENT — SNEAKSTORE</title>
+  <meta name="description" content="Complete your SNEAKSTORE order. Input contact details, delivery address, and payment information." />
+  
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&family=Playfair+Display:ital,wght@0,600;0,700;0,800;1,600&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+  
+  <!-- Stylesheets -->
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="css/checkout.css" />
+</head>
+<body>
+
+  <!-- Sticky Global Navigation Header -->
+  <header id="main-header" class="site-header">
+    <div class="container header-container">
+      <a href="index.html" class="brand-logo" aria-label="SNEAKSTORE Homepage">
+        <span class="logo-icon"></span>
+        <span>SNEAKSTORE</span>
+      </a>
+
+      <nav class="nav-links" aria-label="Main Navigation">
+        <a href="index.html" class="nav-link">HOME</a>
+        <a href="products.html" class="nav-link">SHOP</a>
+        <a href="about.html" class="nav-link">ABOUT</a>
+        <a href="cart.html" class="nav-link">BAG <span class="cart-count-badge" style="display:none;">0</span></a>
+      </nav>
+
+      <div class="header-actions">
+        <a href="cart.html" class="cart-icon-btn" aria-label="Shopping Bag">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"></path>
+            <line x1="3" y1="6" x2="21" y2="6"></line>
+            <path d="M16 10a4 4 0 0 1-8 0"></path>
+          </svg>
+          <span class="cart-count-badge" style="display:none;">0</span>
+        </a>
+
+        <button id="mobile-toggle-btn" class="mobile-menu-toggle" aria-label="Toggle Mobile Menu">
+          <span></span>
+          <span></span>
+          <span></span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Navigation Drawer -->
+    <div id="mobile-drawer" class="mobile-nav-drawer" aria-label="Mobile Navigation">
+      <a href="index.html" class="mobile-nav-link">HOME</a>
+      <a href="products.html" class="mobile-nav-link">SHOP</a>
+      <a href="about.html" class="mobile-nav-link">ABOUT</a>
+      <a href="cart.html" class="mobile-nav-link">BAG</a>
+    </div>
+  </header>
+
+  <!-- Main Page Content -->
+  <main class="page-wrapper container" style="padding-top: calc(var(--header-height, 80px) + 2rem);">
+
+    <div id="checkout-header-block" style="margin-bottom: 2.5rem;">
+      <span class="tagline-accent">CHECKOUT INTERFACE</span>
+      <h1 class="heading-xl text-gradient">CHECKOUT & PAYMENT</h1>
+    </div>
+
+    <!-- MAIN CHECKOUT LAYOUT -->
+    <div id="checkout-layout" class="checkout-layout">
+
+      <!-- Left Column: Main Checkout Form -->
+      <form id="checkout-payment-form" class="checkout-main-form" novalidate>
+
+        <!-- SECTION 01: CONTACT -->
+        <section class="form-section-card" aria-labelledby="section-contact-heading">
+          <h2 id="section-contact-heading" class="form-section-title">
+            <span class="section-num">01</span>
+            <span>CONTACT INFORMATION</span>
+          </h2>
+
+          <div class="form-group">
+            <label for="full-name-input" class="form-label">FULL NAME *</label>
+            <input type="text" id="full-name-input" class="form-input" placeholder="Alexander Vance" required />
+            <span id="full-name-error" class="form-error-text">Please enter your full name (minimum 2 characters).</span>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label for="email-input" class="form-label">EMAIL ADDRESS *</label>
+              <input type="email" id="email-input" class="form-input" placeholder="alexander@cybernet.io" required />
+              <span id="email-error" class="form-error-text">Please enter a valid email address.</span>
+            </div>
+
+            <div class="form-group">
+              <label for="phone-input" class="form-label">PHONE NUMBER *</label>
+              <input type="tel" id="phone-input" class="form-input mono" placeholder="+1 (555) 019-2834" required />
+              <span id="phone-error" class="form-error-text">Please enter a valid phone number (10 digits).</span>
+            </div>
+          </div>
+        </section>
+
+        <!-- SECTION 02: DELIVERY -->
+        <section class="form-section-card" aria-labelledby="section-delivery-heading">
+          <h2 id="section-delivery-heading" class="form-section-title">
+            <span class="section-num">02</span>
+            <span>DELIVERY ADDRESS</span>
+          </h2>
+
+          <div class="form-group">
+            <label for="address-input" class="form-label">STREET ADDRESS *</label>
+            <input type="text" id="address-input" class="form-input" placeholder="77 Cyberpunk Way, Suite 400" required />
+            <span id="address-error" class="form-error-text">Please enter a valid delivery address.</span>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label for="city-input" class="form-label">CITY *</label>
+              <input type="text" id="city-input" class="form-input" placeholder="Neo Tokyo" required />
+              <span id="city-error" class="form-error-text">Please enter your city.</span>
+            </div>
+
+            <div class="form-group">
+              <label for="state-input" class="form-label">STATE / PROVINCE *</label>
+              <input type="text" id="state-input" class="form-input" placeholder="Kanto" required />
+              <span id="state-error" class="form-error-text">Please enter state/province.</span>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="zip-input" class="form-label">PIN / POSTAL CODE *</label>
+            <input type="text" id="zip-input" class="form-input mono" placeholder="100001" required />
+            <span id="zip-error" class="form-error-text">Please enter a valid 6-digit PIN code.</span>
+          </div>
+        </section>
+
+        <!-- SECTION 03: PAYMENT -->
+        <section class="form-section-card" aria-labelledby="section-payment-heading">
+          <h2 id="section-payment-heading" class="form-section-title">
+            <span class="section-num">03</span>
+            <span>PAYMENT DETAILS</span>
+          </h2>
+
+          <!-- Payment Method Selector Tabs -->
+          <div class="payment-methods-grid">
+            <div class="payment-method-card active" data-method="card">
+              <div class="payment-method-icon" aria-hidden="true">💳</div>
+              <div class="payment-method-name">CREDIT CARD</div>
+              <div class="payment-method-sub">Visa / Mastercard / Amex</div>
+            </div>
+
+            <div class="payment-method-card" data-method="upi">
+              <div class="payment-method-icon" aria-hidden="true">⚡</div>
+              <div class="payment-method-name">INSTANT UPI</div>
+              <div class="payment-method-sub">GPay / PhonePe / Paytm</div>
+            </div>
+
+            <div class="payment-method-card" data-method="cod">
+              <div class="payment-method-icon" aria-hidden="true">📦</div>
+              <div class="payment-method-name">CASH ON DELIVERY</div>
+              <div class="payment-method-sub">Pay upon delivery</div>
+            </div>
+          </div>
+
+          <!-- Credit Card Input Form -->
+          <div id="credit-card-form-section" class="payment-tab-content active">
+            <!-- Virtual Card Preview -->
+            <div class="virtual-card-preview" aria-hidden="true">
+              <div class="vcard-top">
+                <span class="vcard-chip"></span>
+                <span class="vcard-brand">SNEAKSTORE PASS</span>
+              </div>
+              <div id="vcard-number-text" class="vcard-number mono">•••• •••• •••• ••••</div>
+              <div class="vcard-bottom">
+                <div>
+                  <div class="vcard-label">CARD HOLDER</div>
+                  <div id="vcard-name-text" class="vcard-val">VALUED CUSTOMER</div>
+                </div>
+                <div>
+                  <div class="vcard-label">EXPIRES</div>
+                  <div id="vcard-expiry-text" class="vcard-val mono">MM/YY</div>
+                </div>
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label for="card-number-input" class="form-label">CARD NUMBER *</label>
+              <input type="text" id="card-number-input" class="form-input mono" placeholder="4532 0192 8374 9102" required />
+              <span id="card-number-error" class="form-error-text">Please enter a valid 16-digit card number.</span>
+            </div>
+
+            <div class="form-group">
+              <label for="card-name-input" class="form-label">CARDHOLDER NAME *</label>
+              <input type="text" id="card-name-input" class="form-input" placeholder="Alexander Vance" required />
+              <span id="card-name-error" class="form-error-text">Please enter the name on the card.</span>
+            </div>
+
+            <div class="form-row">
+              <div class="form-group">
+                <label for="card-expiry-input" class="form-label">EXPIRY DATE (MM/YY) *</label>
+                <input type="text" id="card-expiry-input" class="form-input mono" placeholder="12/28" required />
+                <span id="card-expiry-error" class="form-error-text">Enter a valid future date (MM/YY).</span>
+              </div>
+
+              <div class="form-group">
+                <label for="card-cvv-input" class="form-label">CVV / CVC *</label>
+                <input type="password" id="card-cvv-input" class="form-input mono" placeholder="892" maxlength="3" required />
+                <span id="card-cvv-error" class="form-error-text">Enter 3-digit CVV.</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- UPI Section -->
+          <div id="upi-form-section" class="payment-tab-content" style="display:none;">
+            <div class="form-group" style="margin-top: 1rem;">
+              <label for="upi-id-input" class="form-label">VPA / UPI ID *</label>
+              <input type="text" id="upi-id-input" class="form-input mono" placeholder="username@upi" />
+              <span id="upi-error" class="form-error-text">Enter a valid UPI ID (e.g. name@bank).</span>
+            </div>
+          </div>
+
+          <!-- COD Section -->
+          <div id="cod-form-section" class="payment-tab-content" style="display:none;">
+            <div style="background: var(--bg-surface); border: 1px solid var(--border-color); padding: 1.25rem; border-radius: var(--radius-md); margin-top: 1rem; font-size: 0.9rem; color: var(--text-secondary);">
+              ℹ️ Cash on Delivery verification will be completed upon parcel dispatch. Exact cash or UPI scan at doorstep.
+            </div>
+          </div>
+        </section>
+
+        <!-- SECTION 04: TERMS & SUBMIT -->
+        <section class="form-section-card">
+          <div class="checkbox-group">
+            <input type="checkbox" id="terms-checkbox" class="custom-checkbox" required />
+            <label for="terms-checkbox" class="checkbox-label">
+              I agree to the SNEAKSTORE Terms of Service, Cyber-Lab Privacy Policy, and encrypted checkout protocol.
+            </label>
+          </div>
+          <span id="terms-error" class="form-error-text" style="display:block; margin-top: 0.5rem;">You must accept terms to place order.</span>
+
+          <button type="submit" id="place-order-submit-btn" class="btn btn-primary btn-full" style="height: 56px; margin-top: 1.5rem; font-size: 1.05rem;">
+            <span>PLACE ORDER & PAY</span>
+          </button>
+        </section>
+      </form>
+
+      <!-- Right Column: Order Summary Sidebar -->
+      <aside class="checkout-summary-sidebar" aria-label="Order Summary Breakdown">
+        <div class="summary-card">
+          <h2 class="heading-md" style="font-size: 1.2rem; margin-bottom: 1.25rem; border-bottom: 1px solid var(--border-color); padding-bottom: 0.75rem;">
+            ORDER SUMMARY
+          </h2>
+
+          <div id="checkout-summary-items" class="summary-items-list">
+            <!-- Dynamically populated from localStorage cart -->
+          </div>
+
+          <div class="summary-line-item">
+            <span>Subtotal</span>
+            <span id="checkout-subtotal" class="mono">₹0</span>
+          </div>
+
+          <div class="summary-line-item">
+            <span>Shipping</span>
+            <span id="checkout-shipping" class="mono" style="color: var(--accent-blue);">FREE</span>
+          </div>
+
+          <div class="summary-line-item total-line">
+            <span>Total</span>
+            <span id="checkout-total" class="mono text-gradient">₹0</span>
+          </div>
+
+          <div style="margin-top: 1.5rem; padding-top: 1rem; border-top: 1px dashed var(--border-color); font-size: 0.8rem; color: var(--text-muted); text-align: center;">
+            🔒 256-Bit SSL Encrypted Protocol
+          </div>
+        </div>
+      </aside>
+    </div>
+
+    <!-- INLINE ORDER SUCCESS CONFIRMATION RECEIPT (Initially Hidden) -->
+    <section id="order-success" class="order-success-section" hidden>
+      <div class="success-card" aria-label="Order Confirmation">
+        <div class="success-icon" aria-hidden="true">✓</div>
+
+        <h1 class="heading-xl text-gradient">ORDER CONFIRMED</h1>
+
+        <p class="text-secondary" style="font-size: 1.05rem; margin-top: 0.5rem;">
+          Your high-performance silhouette order has been assigned to our Cyber-Lab fulfillment center. A receipt confirmation has been generated for your record.
+        </p>
+
+        <div class="order-number-badge" id="order-id-display">
+          ORDER #SNK-948201
+        </div>
+
+        <div class="order-details-box">
+          <h2 class="heading-md" style="font-size: 1.1rem; margin-bottom: 1rem; border-bottom: 1px solid var(--border-color); padding-bottom: 0.75rem;">
+            PURCHASE RECEIPT BREAKDOWN
+          </h2>
+
+          <div id="receipt-items-list" style="margin-bottom: 1rem;">
+            <!-- Populated on successful checkout -->
+          </div>
+
+          <div style="border-top: 1px dashed var(--border-color); padding-top: 0.85rem; display: flex; justify-content: space-between; font-weight: 700; font-family: var(--font-mono);">
+            <span>TOTAL AMOUNT PAID</span>
+            <span id="receipt-total-val" style="color: var(--accent-blue);">₹0</span>
+          </div>
+        </div>
+
+        <a href="products.html" class="btn btn-primary" style="min-width: 220px;">
+          <span>CONTINUE SHOPPING</span>
+        </a>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Processing Simulation Modal Overlay -->
+  <div id="processing-modal" class="processing-modal-overlay">
+    <div class="processing-modal-card">
+      <div class="spinner-ring"></div>
+      <h3 class="heading-md" style="margin-bottom: 0.5rem;">PROCESSING ENCRYPTED PAYMENT</h3>
+      <p class="text-secondary" style="font-size: 0.9rem;">Verifying protocol token and security handshake...</p>
+    </div>
+  </div>
+
+  <!-- Global Navigation Footer -->
+  <footer id="main-footer" class="site-footer">
+    <div class="footer-container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a href="index.html" class="brand-logo" aria-label="SNEAKSTORE Homepage">
+            <span class="logo-icon"></span>
+            <span>SNEAKSTORE</span>
+          </a>
+          <p class="brand-tagline">BUILT FOR THE NEXT STEP.</p>
+          <p class="brand-desc">
+            Precision aerodynamic modeling and zero-gravity dampening.
+          </p>
+        </div>
+
+        <div>
+          <h3 class="footer-heading">NAVIGATION</h3>
+          <div class="footer-links">
+            <a href="index.html">Home</a>
+            <a href="products.html">Shop</a>
+            <a href="about.html">About</a>
+            <a href="cart.html">Bag</a>
+          </div>
+        </div>
+
+        <div>
+          <h3 class="footer-heading">COLLECTIONS</h3>
+          <div class="footer-links">
+            <a href="products.html?category=PERFORMANCE">Performance</a>
+            <a href="products.html?category=STREET">Street</a>
+            <a href="products.html?category=UTILITY">Utility</a>
+            <a href="products.html?category=LIFESTYLE">Lifestyle</a>
+          </div>
+        </div>
+
+        <div>
+          <h3 class="footer-heading">CLIENT SERVICE</h3>
+          <div class="footer-links">
+            <a href="cart.html">Shopping Bag</a>
+            <a href="checkout.html">Checkout</a>
+            <span class="footer-non-link">Help</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <div class="footer-bottom-left">
+          <span>© 2026 SNEAKSTORE. All rights reserved.</span>
+          <span class="footer-academic">Academic Project.</span>
+        </div>
+        <div class="footer-bottom-right">
+          <span>Built for the next step.</span>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Scripts -->
+  <script src="js/data.js"></script>
+  <script src="js/cart.js"></script>
+  <script src="js/components.js"></script>
+  <script src="js/checkout.js"></script>
+</body>
+</html>

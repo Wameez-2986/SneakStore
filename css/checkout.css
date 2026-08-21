@@ -1,0 +1,383 @@
+/* ==========================================================================
+   SNEAKSTORE - CHECKOUT & PAYMENT PAGE STYLES (css/checkout.css)
+   ========================================================================== */
+
+/* Two-Column Desktop Checkout Layout */
+.checkout-layout {
+  display: grid;
+  grid-template-columns: 1fr 420px;
+  gap: 3.5rem;
+  align-items: start;
+}
+
+.checkout-main-form {
+  display: flex;
+  flex-direction: column;
+  gap: 2.5rem;
+}
+
+/* Section Cards (CONTACT, DELIVERY, PAYMENT) */
+.form-section-card {
+  background: var(--bg-carbon, #0c0f14);
+  border: 1px solid var(--border-color, rgba(255, 255, 255, 0.1));
+  border-radius: var(--radius-lg, 16px);
+  padding: 2rem;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+}
+
+.form-section-title {
+  font-family: var(--font-heading, 'Plus Jakarta Sans', sans-serif);
+  font-size: 1.25rem;
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding-bottom: 1rem;
+  border-bottom: 1px solid var(--border-color, rgba(255, 255, 255, 0.1));
+  margin-bottom: 1.75rem;
+}
+
+.section-num {
+  font-family: var(--font-mono, 'IBM Plex Mono', monospace);
+  color: var(--accent-blue, #63e6ff);
+  font-size: 0.85rem;
+  background: rgba(99, 230, 255, 0.1);
+  padding: 0.2rem 0.6rem;
+  border-radius: var(--radius-sm, 6px);
+  border: 1px solid var(--accent-blue, #63e6ff);
+}
+
+.form-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1.25rem;
+}
+
+/* Input Form Controls */
+.form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  margin-bottom: 1.25rem;
+}
+
+.form-label {
+  font-family: var(--font-heading, 'Plus Jakarta Sans', sans-serif);
+  font-size: 0.85rem;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--text-secondary, #94a3b8);
+}
+
+.form-input {
+  background: var(--bg-surface, #141820);
+  border: 1px solid var(--border-color, rgba(255, 255, 255, 0.1));
+  border-radius: var(--radius-sm, 6px);
+  padding: 0.85rem 1rem;
+  color: var(--text-primary, #f8fafc);
+  font-family: var(--font-body, 'Plus Jakarta Sans', sans-serif);
+  font-size: 0.95rem;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.form-input::placeholder {
+  color: var(--text-muted, #64748b);
+}
+
+.form-input:hover {
+  border-color: rgba(255, 255, 255, 0.25);
+}
+
+.form-input:focus {
+  border-color: var(--accent-blue, #63e6ff);
+  box-shadow: 0 0 12px rgba(99, 230, 255, 0.2);
+  outline: none;
+}
+
+.form-input.error {
+  border-color: #f87171;
+  box-shadow: 0 0 10px rgba(248, 113, 113, 0.3);
+}
+
+.form-error-text {
+  color: #f87171;
+  font-size: 0.8rem;
+  font-family: var(--font-mono, 'IBM Plex Mono', monospace);
+  display: none;
+  margin-top: 0.25rem;
+}
+
+.form-input.error + .form-error-text {
+  display: block;
+}
+
+/* Payment Method Selector Tabs */
+.payment-methods-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1rem;
+  margin-bottom: 2rem;
+}
+
+.payment-method-card {
+  background: var(--bg-surface, #141820);
+  border: 1px solid var(--border-color, rgba(255, 255, 255, 0.1));
+  border-radius: var(--radius-sm, 6px);
+  padding: 1.25rem 1rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.5rem;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  text-align: center;
+  user-select: none;
+}
+
+.payment-method-card:hover {
+  border-color: var(--accent-blue, #63e6ff);
+}
+
+.payment-method-card.active {
+  border-color: var(--accent-blue, #63e6ff);
+  background: rgba(99, 230, 255, 0.08);
+  box-shadow: 0 0 15px rgba(99, 230, 255, 0.2);
+}
+
+.payment-method-icon {
+  font-size: 1.5rem;
+  color: var(--accent-blue, #63e6ff);
+}
+
+.payment-method-name {
+  font-family: var(--font-heading, 'Plus Jakarta Sans', sans-serif);
+  font-size: 0.85rem;
+  font-weight: 700;
+  text-transform: uppercase;
+}
+
+.payment-method-sub {
+  font-size: 0.7rem;
+  color: var(--text-muted, #64748b);
+}
+
+/* Virtual Credit Card Visualizer */
+.virtual-card-preview {
+  width: 100%;
+  max-width: 380px;
+  height: 210px;
+  margin: 0 auto 2rem;
+  border-radius: 16px;
+  background: linear-gradient(135deg, #1A232E 0%, #0B1017 100%);
+  border: 1px solid var(--accent-blue, #63e6ff);
+  box-shadow: 0 15px 35px rgba(0, 0, 0, 0.8), 0 0 25px rgba(99, 230, 255, 0.15);
+  padding: 1.5rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  position: relative;
+  overflow: hidden;
+}
+
+.vcard-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.vcard-chip {
+  width: 44px;
+  height: 30px;
+  background: linear-gradient(135deg, #FFE082, #FFA000);
+  border-radius: 6px;
+}
+
+.vcard-brand {
+  font-family: var(--font-heading, 'Plus Jakarta Sans', sans-serif);
+  font-size: 0.95rem;
+  font-weight: 800;
+  letter-spacing: 0.1em;
+  color: var(--accent-blue, #63e6ff);
+}
+
+.vcard-number {
+  font-family: var(--font-mono, 'IBM Plex Mono', monospace);
+  font-size: 1.2rem;
+  letter-spacing: 0.15em;
+  color: #ffffff;
+}
+
+.vcard-bottom {
+  display: flex;
+  justify-content: space-between;
+}
+
+.vcard-label {
+  font-family: var(--font-mono, 'IBM Plex Mono', monospace);
+  font-size: 0.65rem;
+  color: var(--text-muted, #64748b);
+}
+
+.vcard-val {
+  font-family: var(--font-mono, 'IBM Plex Mono', monospace);
+  font-size: 0.85rem;
+  color: #ffffff;
+}
+
+/* Sidebar & Summary */
+.checkout-summary-sidebar .summary-card {
+  background: var(--bg-carbon, #0c0f14);
+  border: 1px solid var(--border-color, rgba(255, 255, 255, 0.1));
+  border-radius: var(--radius-lg, 16px);
+  padding: 1.75rem;
+  position: sticky;
+  top: calc(var(--header-height, 80px) + 1.5rem);
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.6);
+}
+
+.summary-line-item {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 0.85rem;
+  font-size: 0.95rem;
+  color: var(--text-secondary, #94a3b8);
+}
+
+.summary-line-item.total-line {
+  border-top: 1px solid var(--border-color, rgba(255, 255, 255, 0.1));
+  padding-top: 1rem;
+  margin-top: 1rem;
+  font-size: 1.2rem;
+  font-weight: 700;
+  color: #ffffff;
+}
+
+/* Processing Simulation Modal Overlay */
+.processing-modal-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(5, 6, 8, 0.92);
+  backdrop-filter: blur(10px);
+  z-index: 3000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.3s ease;
+}
+
+.processing-modal-overlay.active {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.processing-modal-card {
+  background: var(--bg-carbon, #0c0f14);
+  border: 1px solid var(--accent-blue, #63e6ff);
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.9), 0 0 30px rgba(99, 230, 255, 0.3);
+  padding: 3rem 2.5rem;
+  border-radius: var(--radius-lg, 16px);
+  text-align: center;
+  max-width: 450px;
+  width: 90%;
+}
+
+.spinner-ring {
+  width: 50px;
+  height: 50px;
+  border: 3px solid rgba(99, 230, 255, 0.2);
+  border-top-color: var(--accent-blue, #63e6ff);
+  border-radius: 50%;
+  animation: spin 1s infinite linear;
+  margin: 0 auto 1.5rem;
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+/* INLINE ORDER SUCCESS CONFIRMATION RECEIPT STYLES */
+.order-success-section {
+  padding: 2rem 0 4rem;
+}
+
+.success-card {
+  background: var(--bg-carbon, #0c0f14);
+  border: 1px solid var(--accent-blue, #63e6ff);
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.8), 0 0 30px rgba(99, 230, 255, 0.15);
+  border-radius: var(--radius-lg, 16px);
+  padding: 3.5rem 2.5rem;
+  max-width: 720px;
+  margin: 0 auto;
+  text-align: center;
+}
+
+.success-icon {
+  width: 72px;
+  height: 72px;
+  background: rgba(82, 216, 138, 0.15);
+  border: 1px solid #52d88a;
+  border-radius: 50%;
+  color: #52d88a;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 2.2rem;
+  margin: 0 auto 1.5rem;
+  box-shadow: 0 0 20px rgba(82, 216, 138, 0.3);
+  animation: pulse-success 2s infinite;
+}
+
+@keyframes pulse-success {
+  0% { transform: scale(1); box-shadow: 0 0 0 0 rgba(82, 216, 138, 0.4); }
+  70% { transform: scale(1.05); box-shadow: 0 0 0 15px rgba(82, 216, 138, 0); }
+  100% { transform: scale(1); box-shadow: 0 0 0 0 rgba(82, 216, 138, 0); }
+}
+
+.order-number-badge {
+  display: inline-block;
+  background: var(--bg-surface, #141820);
+  border: 1px solid var(--border-color, rgba(255, 255, 255, 0.1));
+  padding: 0.5rem 1.25rem;
+  border-radius: var(--radius-sm, 6px);
+  font-family: var(--font-mono, 'IBM Plex Mono', monospace);
+  font-size: 1.1rem;
+  color: var(--accent-blue, #63e6ff);
+  margin: 1.25rem 0 2rem;
+}
+
+.order-details-box {
+  background: var(--bg-surface, #141820);
+  border: 1px solid var(--border-color, rgba(255, 255, 255, 0.1));
+  border-radius: var(--radius-md, 12px);
+  padding: 1.5rem;
+  text-align: left;
+  margin-bottom: 2rem;
+}
+
+/* Responsive Media Queries */
+@media (max-width: 992px) {
+  .checkout-layout {
+    grid-template-columns: 1fr;
+    gap: 2.5rem;
+  }
+  .checkout-summary-sidebar .summary-card {
+    position: static;
+  }
+}
+
+@media (max-width: 576px) {
+  .form-row {
+    grid-template-columns: 1fr;
+  }
+  .payment-methods-grid {
+    grid-template-columns: 1fr;
+  }
+  .success-card {
+    padding: 2rem 1.25rem;
+  }
+}
