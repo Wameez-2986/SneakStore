@@ -30,8 +30,6 @@ document.addEventListener('DOMContentLoaded', () => {
   const sizeErrorMsg = document.getElementById('size-error-msg');
   const specTableBody = document.getElementById('product-spec-table-body');
   const addToCartBtn = document.getElementById('add-to-cart-btn');
-  const galleryThumbsContainer = document.querySelector('.gallery-thumbnails');
-  const mainVisualImg = document.getElementById('product-main-visual');
 
   // Format Price
   const formattedPrice = product.formattedPrice || `₹${product.price.toLocaleString('en-IN')}`;
@@ -47,51 +45,13 @@ document.addEventListener('DOMContentLoaded', () => {
   if (stockTag) {
     stockTag.textContent = product.stock > 0 ? `✓ IN STOCK (${product.stock} UNITS)` : '✕ OUT OF STOCK';
   }
-
-  // 4. Hydrate Main Product Image Visual Stage
-  if (mainVisualImg) {
-    mainVisualImg.src = product.image;
-    mainVisualImg.alt = product.name;
-  }
-
-  // 5. Render Image Gallery & Thumbnails
-  if (galleryThumbsContainer) {
-    const galleryList = product.gallery && product.gallery.length > 0 
-      ? product.gallery 
-      : [product.image];
-
-    galleryThumbsContainer.innerHTML = galleryList.map((imgSrc, idx) => `
-      <button type="button" class="thumb-btn ${idx === 0 ? 'active' : ''}" data-src="${imgSrc}" aria-label="View thumbnail ${idx + 1}">
-        <img src="${imgSrc}" alt="${product.name} Thumbnail ${idx + 1}" />
-      </button>
-    `).join('');
-
-    // Gallery Thumbnail Click Handler -> Smooth Main Image Transition
-    galleryThumbsContainer.querySelectorAll('.thumb-btn').forEach(thumb => {
-      thumb.addEventListener('click', () => {
-        galleryThumbsContainer.querySelectorAll('.thumb-btn').forEach(b => b.classList.remove('active'));
-        thumb.classList.add('active');
-        
-        const newSrc = thumb.dataset.src;
-        if (mainVisualImg && newSrc) {
-          mainVisualImg.style.opacity = '0.3';
-          setTimeout(() => {
-            mainVisualImg.src = newSrc;
-            mainVisualImg.style.opacity = '1';
-          }, 150);
-        }
-      });
-    });
-  }
-
-  // 6. Initialize 3D Viewer or Fallback to Image
+  // 4. Initialize Product-Specific 3D Sneaker Viewer
   if (window.initSneakstore3DViewer) {
     window.initSneakstore3DViewer({
       containerId: '3d-stage-container',
       canvasId: 'sneaker-3d-canvas',
-      mainVisualId: 'product-main-visual',
-      modelUrl: product.glbModel || null, // null triggers immediate fallback to product.image
-      fallbackImgUrl: product.image
+      modelUrl: product.model || null,
+      productName: product.name
     });
   }
 

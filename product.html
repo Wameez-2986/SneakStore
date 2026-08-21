@@ -76,23 +76,18 @@
     <div class="product-detail-layout">
 
       <!-- Precision Product Visual Stage Area -->
-      <section class="product-stage-container" id="3d-stage-container" aria-label="Product Visualizer">
+      <section class="product-stage-container" id="3d-stage-container" aria-label="Interactive 3D Sneaker Visualizer">
         <div class="stage-overlay-badge">
           <span style="width: 8px; height: 8px; background: var(--accent); border-radius: 50%; display: inline-block;"></span>
-          <span id="stage-badge-text">PRECISION VISUAL</span>
-        </div>
-
-        <div id="stage-controls-hint" class="stage-controls-hint" style="display: none;">
-          [ DRAG TO ROTATE 360° ]
+          <span id="stage-badge-text">INTERACTIVE 3D</span>
         </div>
 
         <div class="product-visual-stage">
-          <img id="product-main-visual" class="product-main-visual-img" src="" alt="Product Visual" />
-          <canvas id="sneaker-3d-canvas" class="canvas-3d-stage" style="display: none;"></canvas>
+          <canvas id="sneaker-3d-canvas" class="canvas-3d-stage"></canvas>
         </div>
 
-        <div class="gallery-thumbnails">
-          <!-- Dynamically populated by product.js -->
+        <div id="stage-controls-hint" class="stage-controls-hint">
+          [ DRAG TO ROTATE • SCROLL TO ZOOM ]
         </div>
       </section>
 
@@ -247,6 +242,7 @@
   <!-- 3D Engine & Scripts -->
   <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/loaders/GLTFLoader.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
   <script src="js/data.js"></script>
   <script src="js/cart.js"></script>
   <script src="js/components.js"></script>

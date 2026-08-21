@@ -175,7 +175,7 @@ document.addEventListener('DOMContentLoaded', () => {
           name: 'SNEAKSTORE SILHOUETTE',
           price: 6999,
           formattedPrice: '₹6,999',
-          image: 'assets/images/products/velocity.jpg',
+          image: 'assets/images/products/velocity.webp',
           category: 'Performance',
           colorway: 'Default'
         };
