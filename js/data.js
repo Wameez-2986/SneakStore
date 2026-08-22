@@ -16,10 +16,10 @@ const SNEAKSTORE_PRODUCTS = [
     shortDescription: "Ultra-responsive kinetic runner engineered for explosive speed and energy return.",
     description: "SNEAKSTORE VELOCITY represents the peak of kinetic footwear engineering. Featuring a bio-responsive cyberweave upper paired with nitrogen-injected midsole foam, it delivers 94% kinetic energy return on every heel-to-toe transition.",
     image: "assets/images/products/velocity.webp",
-    model: "assets/models/velocity.glb",
-    gallery: [
-      "assets/images/products/velocity.webp",
-      "assets/images/product-details/velocity-detail.webp"
+    images: [
+      "assets/images/products/velocity-1.webp",
+      "assets/images/products/velocity-2.webp",
+      "assets/images/products/velocity-3.jpg"
     ],
     colors: ["Void Cyan / Carbon Black", "Ghost Grey"],
     sizes: [7.0, 7.5, 8.0, 8.5, 9.0, 9.5, 10.0, 10.5, 11.0, 12.0],
@@ -58,10 +58,10 @@ const SNEAKSTORE_PRODUCTS = [
     shortDescription: "Featherweight marathon platform designed for frictionless distance speed.",
     description: "Built for long-distance marathon endurance and zero drag. SNEAKSTORE AERO combines a monofilament matrix upper with dual carbon spring plates that stabilize every stride while reducing muscular fatigue.",
     image: "assets/images/products/aero.webp",
-    model: null,
-    gallery: [
-      "assets/images/products/aero.webp",
-      "assets/images/product-details/aero-detail.webp"
+    images: [
+      "assets/images/products/aero-1.webp",
+      "assets/images/products/aero-2.webp",
+      "assets/images/products/aero-3.jpg"
     ],
     colors: ["Carbon Black / Ice Cyan", "Obsidian"],
     sizes: [7.5, 8.0, 8.5, 9.0, 9.5, 10.0, 10.5, 11.0],
@@ -100,10 +100,10 @@ const SNEAKSTORE_PRODUCTS = [
     shortDescription: "All-weather utility silhouette engineered with ballistic skin and multi-surface tread.",
     description: "Designed to conquer unpredictable urban environments and rugged trail conditions. SNEAKSTORE TERRAIN features a waterproof liquid titanium membrane, speed wire lace locks, and deep multi-directional lug treads.",
     image: "assets/images/products/terrain.webp",
-    model: null,
-    gallery: [
-      "assets/images/products/terrain.webp",
-      "assets/images/product-details/terrain-detail.webp"
+    images: [
+      "assets/images/products/terrain-1.webp",
+      "assets/images/products/terrain-2.webp",
+      "assets/images/products/terrain-3.jpg"
     ],
     colors: ["Deep Carbon / Military Green", "Void Black"],
     sizes: [8.0, 8.5, 9.0, 9.5, 10.0, 10.5, 11.0, 12.0],
@@ -142,10 +142,10 @@ const SNEAKSTORE_PRODUCTS = [
     shortDescription: "Minimalist luxury sneaker combining haute-couture lines with all-day comfort.",
     description: "The ideal daily driver for modern lifestyle movement. SNEAKSTORE SHIFT fuses supple full-grain synthetic leather with a minimalist silhouette, plush memory foam insoles, and subtle electric blue stitch accents.",
     image: "assets/images/products/shift.webp",
-    model: null,
-    gallery: [
-      "assets/images/products/shift.webp",
-      "assets/images/product-details/shift-detail.webp"
+    images: [
+      "assets/images/products/shift-1.webp",
+      "assets/images/products/shift-2.webp",
+      "assets/images/products/shift-3.jpg"
     ],
     colors: ["Surface Grey / White", "Pure Carbon"],
     sizes: [7.0, 8.0, 8.5, 9.0, 9.5, 10.0, 10.5, 11.0],
@@ -184,10 +184,10 @@ const SNEAKSTORE_PRODUCTS = [
     shortDescription: "Cyber-streetwear statement sneaker featuring photonic glow accents and chunky midsole.",
     description: "Designed for high-impact urban streetwear styling. SNEAKSTORE VECTOR features an exaggerated sculpted midsole, 3D printed lattice heel overlays, and photonic reflective striping that turns heads after dark.",
     image: "assets/images/products/vector.webp",
-    model: null,
-    gallery: [
-      "assets/images/products/vector.webp",
-      "assets/images/product-details/vector-detail.webp"
+    images: [
+      "assets/images/products/vector-1.webp",
+      "assets/images/products/vector-2.webp",
+      "assets/images/products/vector-3.jpg"
     ],
     colors: ["Photonic Cyan / Void Black", "Stealth Grey"],
     sizes: [7.5, 8.0, 8.5, 9.0, 9.5, 10.0, 10.5, 11.0, 12.0],
@@ -226,10 +226,10 @@ const SNEAKSTORE_PRODUCTS = [
     shortDescription: "Flagship technical titan equipped with titanium cage and custom air suspension.",
     description: "The pinnacle SNEAKSTORE flagship silhouette. Built with a structural titanium exoskeleton cage, dual nitrogen cushion chambers, and serialized lab authenticity badge.",
     image: "assets/images/products/titan.webp",
-    model: null,
-    gallery: [
-      "assets/images/products/titan.webp",
-      "assets/images/product-details/titan-detail.webp"
+    images: [
+      "assets/images/products/titan-1.webp",
+      "assets/images/products/titan-2.webp",
+      "assets/images/products/titan-3.jpg"
     ],
     colors: ["Titanium Silver / Electric Blue", "Carbon Void"],
     sizes: [8.0, 8.5, 9.0, 9.5, 10.0, 10.5, 11.0, 12.0],

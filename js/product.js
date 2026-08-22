@@ -45,15 +45,150 @@ document.addEventListener('DOMContentLoaded', () => {
   if (stockTag) {
     stockTag.textContent = product.stock > 0 ? `✓ IN STOCK (${product.stock} UNITS)` : '✕ OUT OF STOCK';
   }
-  // 4. Initialize Product-Specific 3D Sneaker Viewer
-  if (window.initSneakstore3DViewer) {
-    window.initSneakstore3DViewer({
-      containerId: '3d-stage-container',
-      canvasId: 'sneaker-3d-canvas',
-      modelUrl: product.model || null,
-      productName: product.name
+  // 4. Initialize Product Image Gallery
+  const images = Array.isArray(product.images) && product.images.length > 0
+    ? product.images
+    : (Array.isArray(product.gallery) && product.gallery.length > 0 ? product.gallery : [product.image]);
+
+  let activeImageIndex = 0;
+
+  const mainImgEl = document.getElementById('gallery-main-img');
+  const mainViewportEl = document.getElementById('gallery-main-viewport');
+  const thumbnailsContainerEl = document.getElementById('gallery-thumbnails');
+
+  // Lightbox Modal Elements
+  const lightboxModal = document.getElementById('gallery-lightbox-modal');
+  const lightboxImg = document.getElementById('lightbox-img');
+  const lightboxCaption = document.getElementById('lightbox-caption');
+  const lightboxCloseBtn = document.getElementById('lightbox-close-btn');
+  const lightboxPrevBtn = document.getElementById('lightbox-prev-btn');
+  const lightboxNextBtn = document.getElementById('lightbox-next-btn');
+
+  function updateMainImage(index) {
+    if (index < 0 || index >= images.length) return;
+    activeImageIndex = index;
+
+    if (mainImgEl) {
+      mainImgEl.classList.add('transitioning');
+      setTimeout(() => {
+        mainImgEl.src = images[activeImageIndex];
+        mainImgEl.alt = `${product.name} - View ${activeImageIndex + 1}`;
+        mainImgEl.classList.remove('transitioning');
+      }, 120);
+    }
+
+    // Update active thumbnail state
+    if (thumbnailsContainerEl) {
+      const thumbs = thumbnailsContainerEl.querySelectorAll('.thumb-btn');
+      thumbs.forEach((thumb, idx) => {
+        if (idx === activeImageIndex) {
+          thumb.classList.add('active');
+          thumb.setAttribute('aria-selected', 'true');
+        } else {
+          thumb.classList.remove('active');
+          thumb.setAttribute('aria-selected', 'false');
+        }
+      });
+    }
+  }
+
+  // Render Thumbnails
+  if (thumbnailsContainerEl && images.length > 0) {
+    thumbnailsContainerEl.innerHTML = images.map((imgSrc, idx) => `
+      <button type="button" class="thumb-btn ${idx === 0 ? 'active' : ''}" data-index="${idx}" aria-label="View product image ${idx + 1}" aria-selected="${idx === 0}">
+        <img src="${imgSrc}" alt="${product.name} thumbnail ${idx + 1}" />
+      </button>
+    `).join('');
+
+    thumbnailsContainerEl.querySelectorAll('.thumb-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const idx = parseInt(btn.dataset.index, 10);
+        updateMainImage(idx);
+      });
     });
   }
+
+  // Initial Main Image Set
+  if (mainImgEl && images.length > 0) {
+    mainImgEl.src = images[0];
+    mainImgEl.alt = `${product.name} - View 1`;
+  }
+
+  // Lightbox Modal Logic
+  function openLightbox(index) {
+    if (!lightboxModal || !lightboxImg) return;
+    activeImageIndex = index;
+    lightboxImg.src = images[activeImageIndex];
+    lightboxImg.alt = `${product.name} - Fullscreen View ${activeImageIndex + 1}`;
+    if (lightboxCaption) {
+      lightboxCaption.textContent = `${product.name} (${activeImageIndex + 1} / ${images.length})`;
+    }
+    lightboxModal.classList.add('open');
+    lightboxModal.setAttribute('aria-hidden', 'false');
+    document.body.style.overflow = 'hidden';
+  }
+
+  function closeLightbox() {
+    if (!lightboxModal) return;
+    lightboxModal.classList.remove('open');
+    lightboxModal.setAttribute('aria-hidden', 'true');
+    document.body.style.overflow = '';
+  }
+
+  function nextLightboxImg() {
+    activeImageIndex = (activeImageIndex + 1) % images.length;
+    if (lightboxImg) lightboxImg.src = images[activeImageIndex];
+    if (lightboxCaption) {
+      lightboxCaption.textContent = `${product.name} (${activeImageIndex + 1} / ${images.length})`;
+    }
+    updateMainImage(activeImageIndex);
+  }
+
+  function prevLightboxImg() {
+    activeImageIndex = (activeImageIndex - 1 + images.length) % images.length;
+    if (lightboxImg) lightboxImg.src = images[activeImageIndex];
+    if (lightboxCaption) {
+      lightboxCaption.textContent = `${product.name} (${activeImageIndex + 1} / ${images.length})`;
+    }
+    updateMainImage(activeImageIndex);
+  }
+
+  if (mainViewportEl) {
+    mainViewportEl.addEventListener('click', () => openLightbox(activeImageIndex));
+  }
+
+  if (lightboxCloseBtn) {
+    lightboxCloseBtn.addEventListener('click', closeLightbox);
+  }
+
+  if (lightboxPrevBtn) {
+    lightboxPrevBtn.addEventListener('click', (e) => {
+      e.stopPropagation();
+      prevLightboxImg();
+    });
+  }
+
+  if (lightboxNextBtn) {
+    lightboxNextBtn.addEventListener('click', (e) => {
+      e.stopPropagation();
+      nextLightboxImg();
+    });
+  }
+
+  if (lightboxModal) {
+    lightboxModal.addEventListener('click', (e) => {
+      if (e.target === lightboxModal || e.target.classList.contains('lightbox-backdrop')) {
+        closeLightbox();
+      }
+    });
+  }
+
+  document.addEventListener('keydown', (e) => {
+    if (!lightboxModal || !lightboxModal.classList.contains('open')) return;
+    if (e.key === 'Escape') closeLightbox();
+    if (e.key === 'ArrowRight') nextLightboxImg();
+    if (e.key === 'ArrowLeft') prevLightboxImg();
+  });
 
   // 7. Render Size Selection Grid (Only one size selectable)
   if (sizeGrid) {

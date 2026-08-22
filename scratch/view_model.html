@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>SNEAKSTORE VELOCITY 3D Model Inspector</title>
+  <style>
+    body {
+      margin: 0;
+      padding: 0;
+      background-color: #0b0c10;
+      color: #fff;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      overflow: hidden;
+    }
+    #canvas-container {
+      width: 100vw;
+      height: 100vh;
+      display: block;
+    }
+    #ui-overlay {
+      position: absolute;
+      top: 20px;
+      left: 20px;
+      background: rgba(18, 20, 26, 0.85);
+      border: 1px solid rgba(0, 229, 255, 0.3);
+      border-radius: 8px;
+      padding: 16px;
+      backdrop-filter: blur(10px);
+      box-shadow: 0 8px 32px rgba(0,0,0,0.5);
+      z-index: 10;
+    }
+    h1 {
+      margin: 0 0 8px 0;
+      font-size: 18px;
+      color: #00e5ff;
+      letter-spacing: 1px;
+    }
+    p {
+      margin: 4px 0;
+      font-size: 13px;
+      color: #a0a5b5;
+    }
+    .btn-group {
+      margin-top: 12px;
+      display: flex;
+      gap: 8px;
+    }
+    button {
+      background: #1c202a;
+      color: #00e5ff;
+      border: 1px solid #00e5ff;
+      padding: 6px 12px;
+      border-radius: 4px;
+      cursor: pointer;
+      font-size: 12px;
+      transition: all 0.2s;
+    }
+    button:hover {
+      background: #00e5ff;
+      color: #000;
+    }
+  </style>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/loaders/GLTFLoader.js"></script>
+</head>
+<body>
+
+  <div id="ui-overlay">
+    <h1>SNEAKSTORE VELOCITY — 3D INSPECTOR</h1>
+    <p>Model: assets/models/velocity.glb</p>
+    <div id="status">Loading GLB model...</div>
+    <div class="btn-group">
+      <button onclick="setPresetView('side')">Side Reference</button>
+      <button onclick="setPresetView('perspective')">Perspective</button>
+      <button onclick="setPresetView('front')">Front</button>
+      <button onclick="setPresetView('back')">Back</button>
+      <button onclick="setPresetView('top')">Top</button>
+    </div>
+  </div>
+
+  <div id="canvas-container"></div>
+
+  <script>
+    let scene, camera, renderer, controls, modelNode;
+
+    function init() {
+      const container = document.getElementById('canvas-container');
+      
+      scene = new THREE.Scene();
+      scene.background = new THREE.Color(0x0b0c10);
+      scene.fog = new THREE.FogExp2(0x0b0c10, 1.5);
+
+      camera = new THREE.PerspectiveCamera(35, window.innerWidth / window.innerHeight, 0.05, 10);
+      camera.position.set(0.35, 0.15, 0.30);
+
+      renderer = new THREE.WebGLRenderer({ antialias: true, alpha: false, preserveDrawingBuffer: true });
+      renderer.setPixelRatio(window.devicePixelRatio);
+      renderer.setSize(window.innerWidth, window.innerHeight);
+      renderer.toneMapping = THREE.ACESFilmicToneMapping;
+      renderer.toneMappingExposure = 1.2;
+      renderer.shadowMap.enabled = true;
+      renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+      container.appendChild(renderer.domElement);
+
+      controls = new THREE.OrbitControls(camera, renderer.domElement);
+      controls.enableDamping = true;
+      controls.dampingFactor = 0.05;
+      controls.target.set(0, 0.05, 0);
+      controls.update();
+
+      // Lighting Setup (Studio Lighting matching reference image)
+      const ambientLight = new THREE.AmbientLight(0xffffff, 0.7);
+      scene.add(ambientLight);
+
+      const mainLight = new THREE.DirectionalLight(0xffffff, 1.4);
+      mainLight.position.set(0.5, 0.8, 0.5);
+      mainLight.castShadow = true;
+      mainLight.shadow.mapSize.width = 2048;
+      mainLight.shadow.mapSize.height = 2048;
+      scene.add(mainLight);
+
+      const rimCyanLight = new THREE.DirectionalLight(0x00e5ff, 1.2);
+      rimCyanLight.position.set(-0.5, 0.3, -0.5);
+      scene.add(rimCyanLight);
+
+      const fillLight = new THREE.DirectionalLight(0x88aaff, 0.6);
+      fillLight.position.set(0, -0.5, 0.5);
+      scene.add(fillLight);
+
+      // Reflective Floor Grid Plane
+      const floorGeo = new THREE.PlaneGeometry(5, 5);
+      const floorMat = new THREE.MeshStandardMaterial({
+        color: 0x050608,
+        roughness: 0.25,
+        metalness: 0.8
+      });
+      const floor = new THREE.Mesh(floorGeo, floorMat);
+      floor.rotation.x = -Math.PI / 2;
+      floor.receiveShadow = true;
+      scene.add(floor);
+
+      // Load GLB Model
+      const loader = new THREE.GLTFLoader();
+      loader.load('../assets/models/velocity.glb', (gltf) => {
+        modelNode = gltf.scene;
+        scene.add(modelNode);
+        document.getElementById('status').innerHTML = 'Status: <span style="color:#00ff88">GLB Loaded Successfully!</span>';
+        setPresetView('side');
+      }, undefined, (error) => {
+        console.error(error);
+        document.getElementById('status').innerHTML = 'Status: <span style="color:#ff4444">Error loading GLB</span>';
+      });
+
+      window.addEventListener('resize', onWindowResize);
+      animate();
+    }
+
+    function animate() {
+      requestAnimationFrame(animate);
+      if (controls) controls.update();
+      if (renderer && scene && camera) renderer.render(scene, camera);
+    }
+
+    function onWindowResize() {
+      camera.aspect = window.innerWidth / window.innerHeight;
+      camera.updateProjectionMatrix();
+      renderer.setSize(window.innerWidth, window.innerHeight);
+    }
+
+    function setPresetView(preset) {
+      if (!controls) return;
+      if (preset === 'side') {
+        // Lateral side matching reference angle
+        camera.position.set(0.38, 0.10, 0.05);
+        controls.target.set(0, 0.05, 0);
+      } else if (preset === 'perspective') {
+        camera.position.set(0.30, 0.16, 0.24);
+        controls.target.set(0, 0.05, 0);
+      } else if (preset === 'front') {
+        camera.position.set(0.0, 0.08, 0.35);
+        controls.target.set(0, 0.05, 0);
+      } else if (preset === 'back') {
+        camera.position.set(0.0, 0.08, -0.35);
+        controls.target.set(0, 0.05, 0);
+      } else if (preset === 'top') {
+        camera.position.set(0.0, 0.40, 0.01);
+        controls.target.set(0, 0.05, 0);
+      }
+      controls.update();
+    }
+
+    window.onload = init;
+  </script>
+</body>
+</html>
